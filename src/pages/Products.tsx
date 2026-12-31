@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import { productsService } from '../services/productsService';
 import { useApiResource } from '../hooks/useApiResource';
 import {
@@ -22,10 +23,7 @@ const Products = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Products - Bovine</title>
-        <meta name="description" content="Products from Bovine." />
-      </Helmet>
+      <Seo page={PAGES.products} />
 
       <SectionPanel tone="cream" aria-labelledby="products-title" className="pt-32 md:pt-40">
         <SectionHeading as="h1" id="products-title" lead="Our" accent="Products" />

@@ -1,5 +1,6 @@
 import { defineConfig, Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { seoPages } from './seoPages';
 
 /**
  * Preload the Latin subset of the self-hosted Inter variable font in the built
@@ -28,7 +29,7 @@ const preloadInterFont = (): Plugin => ({
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), preloadInterFont()],
+  plugins: [react(), preloadInterFont(), seoPages()],
   optimizeDeps: {
     exclude: ['lucide-react'],
   },

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import { projectsService } from '../services/projectsService';
 import { useApiResource } from '../hooks/useApiResource';
 import { Project } from '../types';
@@ -51,10 +52,7 @@ const Projects = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Projects - Bovine</title>
-        <meta name="description" content="Projects by Bovine." />
-      </Helmet>
+      <Seo page={PAGES.projects} />
 
       <SectionPanel tone="charcoal" aria-labelledby="projects-title" className="overflow-x-clip pt-32 md:pt-40">
         {/* Right side of the header; the heading is short and left-aligned. */}

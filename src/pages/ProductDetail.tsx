@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo, { SeoNotFound } from '../components/common/Seo';
+import { productMeta } from '../config/seo';
 import { productsService } from '../services/productsService';
 import { useApiResource } from '../hooks/useApiResource';
 import {
@@ -50,9 +51,7 @@ const ProductDetail = () => {
   if (status === 'error' || !product) {
     return (
       <SectionPanel key="error" tone="cream" className={TopPad}>
-        <Helmet>
-          <title>Product not found - Bovine</title>
-        </Helmet>
+        {httpStatus === 404 && <SeoNotFound title="Product not found" />}
         {httpStatus === 404 ? (
           <NotFoundState
             title="Product not found"
@@ -72,10 +71,7 @@ const ProductDetail = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{product.name} - Bovine</title>
-        <meta name="description" content={product.shortDescription} />
-      </Helmet>
+      <Seo page={productMeta(product)} />
 
       {/* Header */}
       <SectionPanel key="header" tone="charcoal" aria-labelledby="product-title" className={TopPad}>

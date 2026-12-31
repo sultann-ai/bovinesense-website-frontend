@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import HomeHero from '../components/home/HomeHero';
 import RecognitionStrip from '../components/home/RecognitionStrip';
 import ProductsSection from '../components/home/ProductsSection';
@@ -17,9 +18,8 @@ const HERO_IMAGE = {
 // Right edge of the collar's sensor unit in the photo (% of the frame): the SignalArc radiates from here.
 const COLLAR_POINT = { x: 48, y: 51 };
 
-// TODO(owner sign-off): credential text and meta description.
+// TODO(owner sign-off): credential text.
 const CREDENTIAL = 'Proudly Build in Pakistan ';
-const META_DESCRIPTION = 'Bovine — AI-powered livestock health monitoring.';
 
 /**
  * Home. Every data section fetches its own endpoint on mount, so the requests
@@ -27,10 +27,7 @@ const META_DESCRIPTION = 'Bovine — AI-powered livestock health monitoring.';
  */
 const Home = () => (
   <>
-    <Helmet>
-      <title>Bovine</title>
-      <meta name="description" content={META_DESCRIPTION} />
-    </Helmet>
+    <Seo page={PAGES.home} />
 
     <HomeHero credential={CREDENTIAL} image={HERO_IMAGE} earTagPoint={COLLAR_POINT} />
     <RecognitionStrip />

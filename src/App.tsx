@@ -34,6 +34,7 @@ import CustomBgWrapper from './components/reusables/CustomBgWrapper';
 import { useLenis } from 'lenis/react';
 import Recognitions from './pages/Recognitions';
 import Styleguide from './pages/Styleguide';
+import NotFound from './pages/NotFound';
 
 // Component to handle scroll to top on route changes
 function ScrollToTop() {
@@ -144,6 +145,7 @@ function App() {
                         </ProtectedRoute>
                       }
                     />
+                    <Route path="*" element={<NotFound />} />
                   </Routes>
                 </MainSlot>
                 <SiteFooter />

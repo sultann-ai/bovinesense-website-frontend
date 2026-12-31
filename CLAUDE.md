@@ -35,7 +35,9 @@ Use exactly these values:
 - Gold is **never** used as text on cream.
 
 ### 4. Brand name
-The public brand name is **"Bovine"** everywhere in the UI (copy, titles, meta, alt text). **"BovineSense (Private) Limited"** appears only in the footer legal line.
+The public brand name is **"Bovine"** everywhere in the UI (copy, titles, meta, alt text). **"BovineSense"** is the second name people search for (owner request): it may appear as "by BovineSense" or in brackets on Home, About, Contact, Recognitions and the footer, never instead of "Bovine".
+
+Search titles and descriptions live in `src/config/seo.ts`. The build (`seoPages.js`) writes one HTML file per public page from them, plus `sitemap.xml` and `robots.txt`. A new public route needs an entry there, or `vercel.json` answers it with the 404 page.
 
 ### 5. Never invent content
 No fake farm counts, accuracy percentages, customer numbers, testimonials, or partner logos. Every number on the site must come from the API or from a value the user has explicitly given. If content is missing, hide the section instead of filling it. `REDESIGN.md` §9.3 lists existing hardcoded claims.

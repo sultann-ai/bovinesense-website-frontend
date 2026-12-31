@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import { blogService } from '../services/blogService';
 import { useApiResource } from '../hooks/useApiResource';
 import { BlogPost } from '../types';
@@ -101,10 +102,7 @@ const Blog = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Blog - Bovine</title>
-        <meta name="description" content="News and writing from Bovine." />
-      </Helmet>
+      <Seo page={PAGES.blog} />
 
       <SectionPanel tone="charcoal" aria-labelledby="blog-title" className="pt-32 md:pt-40">
         <SectionHeading as="h1" id="blog-title" lead="From the" accent="field" flush />

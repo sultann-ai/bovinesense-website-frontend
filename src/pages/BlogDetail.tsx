@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo, { SeoNotFound } from '../components/common/Seo';
+import { postMeta } from '../config/seo';
 import { blogService } from '../services/blogService';
 import { useApiResource } from '../hooks/useApiResource';
 import {
@@ -45,9 +46,7 @@ const BlogDetail = () => {
   if (status === 'error' || !post) {
     return (
       <SectionPanel key="error" tone="cream" className={TOP_PAD}>
-        <Helmet>
-          <title>Post not found - Bovine</title>
-        </Helmet>
+        {httpStatus === 404 && <SeoNotFound title="Post not found" />}
         {httpStatus === 404 ? (
           <NotFoundState
             title="Post not found"
@@ -65,10 +64,7 @@ const BlogDetail = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{post.title} - Bovine</title>
-        <meta name="description" content={post.excerpt} />
-      </Helmet>
+      <Seo page={postMeta(post)} />
 
       <article aria-labelledby="post-title">
         {/* Header */}

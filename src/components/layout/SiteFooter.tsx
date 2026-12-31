@@ -7,7 +7,7 @@ import { WORDMARK_ON_DARK } from './navItems';
 import { CONTACT_EMAIL, LOCATION, SOCIAL_LINKS } from '../../config/contact';
 
 // TODO(owner sign-off): placeholder positioning sentence. Replace with the approved wording.
-const POSITIONING = 'AI-powered livestock health monitoring';
+const POSITIONING = 'Bovine, by BovineSense: AI-powered livestock health monitoring';
 
 const SOCIAL_ICONS = { linkedin: <LinkedIn size={18} /> };
 

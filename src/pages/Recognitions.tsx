@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import HeroBgWrapper from '../components/common/HeroBgWrapper';
 import { recognitionsService } from '../services/recognitionsService';
 import { Recognition } from '../types';
@@ -26,10 +27,7 @@ const Recognitions = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Recognitions - BovineSense</title>
-        <meta name="description" content="Organizations and institutions that recognize BovineSense." />
-      </Helmet>
+      <Seo page={PAGES.recognitions} />
 
       <HeroBgWrapper>
         <div className="max-w-4xl mx-auto px-4 text-center">

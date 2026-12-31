@@ -1,14 +1,12 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import { SectionPanel, SectionHeading, SignalArc, DecorArc } from '../components/ui';
 import ContactForm from '../components/contact/ContactForm';
 import ContactDetails from '../components/contact/ContactDetails';
 
 const Contact = () => (
   <>
-    <Helmet>
-      <title>Contact - Bovine</title>
-      <meta name="description" content="Get in touch with Bovine." />
-    </Helmet>
+    <Seo page={PAGES.contact} />
 
     {/* Cream band clears the floating nav; the charcoal panel's rounded top sits below it. */}
     <div className="bg-cream pt-28 md:pt-32">

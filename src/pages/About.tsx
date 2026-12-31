@@ -1,4 +1,5 @@
-import { Helmet } from 'react-helmet-async';
+import Seo from '../components/common/Seo';
+import { PAGES } from '../config/seo';
 import { SectionPanel, SectionHeading, DecorArc } from '../components/ui';
 import FoundersBlock from '../components/about-page/FoundersBlock';
 import TeamBlock from '../components/about-page/TeamBlock';
@@ -6,10 +7,9 @@ import RecognitionsBlock from '../components/about-page/RecognitionsBlock';
 import PartnersBlock from '../components/about-page/PartnersBlock';
 import ContactCta from '../components/home/ContactCta';
 
-// TODO(owner sign-off): placeholder company paragraph and meta description.
+// TODO(owner sign-off): placeholder company paragraph.
 const INTRO =
-  'Bovine builds AI and IoT tools for livestock health monitoring, from on-animal devices to the analytics that turn their data into early warnings.';
-const META_DESCRIPTION = 'About Bovine — AI-powered livestock health monitoring.';
+  'Bovine builds AI and IoT tools for livestock health monitoring, from on-animal devices to the analytics that turn their data into early warnings. Bovine is the brand of BovineSense (Private) Limited.';
 
 /**
  * About. Founders, team, recognitions and partners each fetch independently,
@@ -17,10 +17,7 @@ const META_DESCRIPTION = 'About Bovine — AI-powered livestock health monitorin
  */
 const About = () => (
   <>
-    <Helmet>
-      <title>About - Bovine</title>
-      <meta name="description" content={META_DESCRIPTION} />
-    </Helmet>
+    <Seo page={PAGES.about} />
 
     <SectionPanel tone="charcoal" aria-labelledby="about-title" className="relative overflow-x-clip pt-32 md:pt-40">
       {/* Sits in the header's top padding band, clear of the heading and paragraph. */}
